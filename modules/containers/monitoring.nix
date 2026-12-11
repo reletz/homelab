@@ -97,21 +97,6 @@
         };
       };
 
-      cadvisor = {
-        service = {
-          image = "gcr.io/cadvisor/cadvisor@sha256:3de2bd5203120b866d74a9b283b2ffb8ec382fbf9dc321814700c6ea6f44ec57"; # was gcr.io/cadvisor/cadvisor:latest
-          volumes = [
-            "/:/rootfs:ro"
-            "/var/run:/var/run:ro"
-            "/sys:/sys:ro"
-            "/var/lib/docker:/var/lib/docker:ro"
-          ];
-          restart = "unless-stopped";
-
-          networks = [ "internal-monitoring" ];
-        };
-      };
-
       adguard-exporter = {
         service = {
           image = "ebrianne/adguard-exporter@sha256:03b2fda733121eb7de3310362bc1b5bc0a7b2d93aca6946a6b5c31e97f4cd85b"; # was ebrianne/adguard-exporter:latest
@@ -123,32 +108,6 @@
             adguard_username = "reletz";
             port = "9617";
           };
-
-          networks = [ "internal-monitoring" ];
-
-          restart = "unless-stopped";
-        };
-      };
-
-      node-exporter = {
-        service = {
-          image = "prom/node-exporter@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe"; # was prom/node-exporter:latest
-          
-          volumes = [
-            "/proc:/host/proc:ro"
-            "/sys:/host/sys:ro"
-            "/:/rootfs:ro,rslave"
-          ];
-
-          command = [
-            "--path.procfs=/host/proc"
-            "--path.sysfs=/host/sys"
-            "--path.rootfs=/rootfs"
-            "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
-
-            "--collector.os"          # Info OS (Ubuntu/Debian versi berapa, dsb)
-            "--collector.uname"       # Info Kernel
-          ];
 
           networks = [ "internal-monitoring" ];
 
