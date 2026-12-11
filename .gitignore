@@ -1,0 +1,11 @@
+# build outputs
+result
+result-*
+
+# never commit key material or plaintext secrets
+*.key
+key.txt
+.env
+.env.*
+*.bak
+*.pre-*

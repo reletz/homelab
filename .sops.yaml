@@ -1,0 +1,13 @@
+# Recipients allowed to decrypt secrets/secrets.yaml.
+#  - host:   /var/lib/sops-nix/key.txt on yoga-homelab (used at activation)
+#  - laptop: ~/.config/sops/age/keys.txt on the admin laptop (backup / editing)
+# After changing this list run: sops updatekeys secrets/secrets.yaml
+keys:
+  - &host age1eh6y4mh58zt2y829y2qvdjak3pdh0wdv2pkqa55hzna2t32yvenqpenrha
+  - &laptop age15ucrfsrgksj29jt74exu6ctlyz8af9gqh22acyanthas956x5cysncqf9v
+creation_rules:
+  - path_regex: secrets/secrets\.yaml$
+    key_groups:
+      - age:
+          - *host
+          - *laptop
