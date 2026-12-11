@@ -9,6 +9,7 @@
       ./hardware-configuration.nix
       ./modules/secrets.nix
       ./modules/exporters.nix
+      ./modules/monitoring.nix
       ./modules/containers/network.nix
       ./modules/containers/proxy.nix
       #./modules/containers/crikket.nix

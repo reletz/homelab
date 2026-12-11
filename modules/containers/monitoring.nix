@@ -1,11 +1,6 @@
 { pkgs, lib, config, homelabDomain, ... }:
 {
   virtualisation.arion.projects.homelab.settings = {
-    docker-compose.volumes = {
-      grafana-data = {};
-      prometheus-data = {};
-    };    
-
     services = {
       uptime-kuma = {
         service = {
@@ -63,40 +58,6 @@
         };
       };
 
-      grafana = {
-        service = {
-          image = "grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"; # was grafana/grafana:latest
-          volumes = [
-            "grafana-data:/var/lib/grafana"
-          ];
-          environment = {
-            GF_SERVER_DOMAIN = "grafana.lan";
-            GF_SERVER_ROOT_URL = "https://grafana.lan";
-            # Database: Grafana default (sqlite in the grafana-data volume).
-          };
-          labels = {
-            "traefik.enable" = "true";
-            "traefik.http.routers.grafana.rule" = "Host(`grafana.lan`)";
-            "traefik.http.routers.grafana.entrypoints" = "web";
-            "traefik.http.services.grafana.loadbalancer.server.port" = "3000";
-          };
-          restart = "unless-stopped";
-          networks = [ "external-network" "internal-monitoring" ];
-        };
-      };
-
-      prometheus = {
-        service = {
-          image = "prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06"; # was prom/prometheus:latest
-          volumes = [
-            "prometheus-data:/prometheus"
-            "/etc/nixos/modules/containers/prometheus.yml:/etc/prometheus/prometheus.yml:ro"
-          ];
-          restart = "unless-stopped";
-          networks = [ "external-network" "internal-monitoring" ];
-        };
-      };
-
       adguard-exporter = {
         service = {
           image = "ebrianne/adguard-exporter@sha256:03b2fda733121eb7de3310362bc1b5bc0a7b2d93aca6946a6b5c31e97f4cd85b"; # was ebrianne/adguard-exporter:latest
@@ -109,7 +70,8 @@
             port = "9617";
           };
 
-          networks = [ "internal-monitoring" ];
+          ports = [ "127.0.0.1:9617:9617" ]; # scraped by the native prometheus
+          networks = [ "external-network" "internal-monitoring" ];
 
           restart = "unless-stopped";
         };

@@ -9,6 +9,20 @@ let
           basicAuth:
             usersFile: /run/secrets/traefik_users
   '';
+  # Services that run natively on the host (not as containers) are routed via the file provider.
+  nativeServices = pkgs.writeText "traefik-native-services.yml" ''
+    http:
+      routers:
+        grafana:
+          rule: Host(`grafana.lan`)
+          entryPoints: [ web ]
+          service: grafana
+      services:
+        grafana:
+          loadBalancer:
+            servers:
+              - url: http://172.30.0.1:3000
+  '';
 in
 {
   virtualisation.arion.projects.homelab.settings = {
@@ -21,6 +35,7 @@ in
             "80:80"
             "443:443"
             "8080:8080"
+            "127.0.0.1:8082:8082" # prometheus metrics, scraped by the native prometheus
           ];
           
           volumes = [
@@ -28,6 +43,7 @@ in
             "/var/lib/traefik/acme.json:/acme.json"
             "/var/lib/traefik:/etc/traefik"
             "${dashboardAuth}:/etc/traefik/dynamic/dashboard-auth.yml:ro"
+            "${nativeServices}:/etc/traefik/dynamic/native-services.yml:ro"
             "${config.sops.secrets."traefik_users".path}:/run/secrets/traefik_users:ro"
           ];
           
