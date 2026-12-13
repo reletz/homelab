@@ -30,6 +30,7 @@
       ./modules/services/tailscale.nix
       ./modules/services/dns.nix
       ./modules/services/cockpit.nix
+      ./modules/containers/docker.nix
     ];
 
    
@@ -65,13 +66,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
-  # Enable Docker
-  virtualisation.docker.enable = true;
-
-  virtualisation.arion = {
-    backend = "docker";
-  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
