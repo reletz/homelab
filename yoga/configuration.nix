@@ -32,6 +32,7 @@
       ./modules/services/cockpit.nix
       ./modules/containers/docker.nix
       ./modules/containers/vaultwarden.nix
+      ./modules/containers/bentopdf.nix
     ];
 
    
