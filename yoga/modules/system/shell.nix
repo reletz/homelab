@@ -7,9 +7,9 @@
   environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch";
 
-    conf = "sudo vim /etc/nixos/configuration.nix";
+    conf = "vim /etc/nixos/yoga/configuration.nix";
 
-    update = "sudo nix-channel --update";
+    update = "nix flake update --flake /etc/nixos";
 
     clean = "sudo nix-collect-garbage -d";
   };
