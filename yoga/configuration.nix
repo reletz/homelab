@@ -27,6 +27,7 @@
       ./modules/system/nix.nix
       ./modules/system/laptop.nix
       ./modules/services/ssh.nix
+      ./modules/services/tailscale.nix
     ];
 
    
@@ -68,12 +69,6 @@
 
   virtualisation.arion = {
     backend = "docker";
-  };
-
-  # Tailscale (SSH for management)
-  services.tailscale = {
-    enable = true;
-    useRoutingFeatures = "both";
   };
 
   services.cockpit = {
