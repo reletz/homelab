@@ -8,7 +8,7 @@
     [
       ./hardware-configuration.nix
       ./modules/secrets.nix
-      ./modules/exporters.nix
+      ./modules/services/exporters.nix
       ./modules/services/monitoring.nix
       ./modules/containers/network.nix
       ./modules/containers/proxy.nix
