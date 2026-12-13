@@ -14,7 +14,7 @@
       ./modules/containers/proxy.nix
       #./modules/containers/crikket.nix
       ./modules/containers/adguard-exporter.nix
-      ./modules/containers/management.nix 
+      ./modules/containers/portainer.nix 
       ./modules/containers/shlink.nix
       #./modules/containers/odoo.nix
       ./modules/containers/nginx.nix
