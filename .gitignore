@@ -1,6 +1,10 @@
 # build outputs
 result
 result-*
+.terraform/
+*.tfstate*
+*.tfvars
+
 
 # never commit key material or plaintext secrets
 *.key
@@ -9,3 +13,4 @@ key.txt
 .env.*
 *.bak
 *.pre-*
+
