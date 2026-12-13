@@ -26,6 +26,7 @@
       ./modules/system/packages.nix
       ./modules/system/nix.nix
       ./modules/system/laptop.nix
+      ./modules/services/ssh.nix
     ];
 
    
@@ -67,16 +68,6 @@
 
   virtualisation.arion = {
     backend = "docker";
-  };
-
-  # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      PermitRootLogin = "no"; 
-    };
-    openFirewall = true;
   };
 
   # Tailscale (SSH for management)
