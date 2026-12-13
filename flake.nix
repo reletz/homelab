@@ -25,7 +25,7 @@
         modules = [
           arion.nixosModules.arion
           sops-nix.nixosModules.sops
-          ./configuration.nix
+          ./yoga/configuration.nix
         ];
       };
     };
