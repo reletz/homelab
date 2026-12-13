@@ -15,7 +15,7 @@
       #./modules/containers/crikket.nix
       ./modules/containers/monitoring.nix
       ./modules/containers/management.nix 
-      ./modules/containers/utils.nix
+      ./modules/containers/shlink.nix
       #./modules/containers/odoo.nix
       ./modules/containers/nginx.nix
       ./modules/system/boot.nix
