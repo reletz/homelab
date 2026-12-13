@@ -27,19 +27,19 @@
       };
 
       "shlink-client" = {
-         service = {
-           image = "shlinkio/shlink-web-client@sha256:732c291bcc099d6ff51038bcfba374be87494fa2916683a44d3135ea57cbe935"; # was shlinkio/shlink-web-client:latest
+        service = {
+          image = "shlinkio/shlink-web-client@sha256:732c291bcc099d6ff51038bcfba374be87494fa2916683a44d3135ea57cbe935"; # was shlinkio/shlink-web-client:latest
 
-           labels = {
-             "traefik.enable" = "true";
-             "traefik.http.routers.shlink-client.rule" = "Host(`shlink.${homelabDomain}`)";
-             "traefik.http.routers.shlink-client.entrypoints" = "web";
-             "traefik.http.services.shlink-client.loadbalancer.server.port" = "8080";
-           };
-           networks = [ "external-network" "internal-monitoring" ];
-           restart = "unless-stopped";
-         };
-       };
+          labels = {
+            "traefik.enable" = "true";
+            "traefik.http.routers.shlink-client.rule" = "Host(`shlink.${homelabDomain}`)";
+            "traefik.http.routers.shlink-client.entrypoints" = "web";
+            "traefik.http.services.shlink-client.loadbalancer.server.port" = "8080";
+          };
+          networks = [ "external-network" "internal-monitoring" ];
+          restart = "unless-stopped";
+        };
+      };
     };
   };
 }
