@@ -31,6 +31,7 @@
       ./modules/services/dns.nix
       ./modules/services/cockpit.nix
       ./modules/containers/docker.nix
+      ./modules/containers/vaultwarden.nix
     ];
 
    
