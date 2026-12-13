@@ -33,6 +33,7 @@
       ./modules/containers/docker.nix
       ./modules/containers/vaultwarden.nix
       ./modules/containers/bentopdf.nix
+      ./modules/containers/uptime-kuma.nix
     ];
 
    
