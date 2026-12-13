@@ -34,6 +34,7 @@
       ./modules/containers/vaultwarden.nix
       ./modules/containers/bentopdf.nix
       ./modules/containers/uptime-kuma.nix
+      ./modules/containers/homepage.nix
     ];
 
    
