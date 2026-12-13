@@ -21,6 +21,7 @@
       ./modules/system/boot.nix
       ./modules/system/networking.nix
       ./modules/system/locale.nix
+      ./modules/system/users.nix
     ];
 
    
@@ -56,16 +57,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.reletz = {
-    isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" "docker" "git" ];
-    packages = with pkgs; [
-      tree
-    ];
-    shell = pkgs.fish;
-  };
 
   # Set a terminal;
   programs.fish.enable = true;
