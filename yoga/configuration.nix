@@ -22,6 +22,7 @@
       ./modules/system/networking.nix
       ./modules/system/locale.nix
       ./modules/system/users.nix
+      ./modules/system/shell.nix
     ];
 
    
@@ -57,9 +58,6 @@
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
-
-  # Set a terminal;
-  programs.fish.enable = true;
 
   # Enable Docker
   virtualisation.docker.enable = true;
@@ -206,17 +204,6 @@
     AllowHibernation = "no";
     AllowHybridSleep = "no";
     AllowSuspendThenHibernate = "no";
-  };
-
-  # Alias for better typing
-  environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch";
-
-    conf = "sudo vim /etc/nixos/configuration.nix";
-   
-    update = "sudo nix-channel --update";
-
-    clean = "sudo nix-collect-garbage -d";
   };
 
   # Open ports in the firewall.
