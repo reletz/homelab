@@ -18,18 +18,9 @@
       ./modules/containers/utils.nix
       #./modules/containers/odoo.nix
       ./modules/containers/nginx.nix
+      ./modules/system/boot.nix
     ];
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader = {
-     systemd-boot.enable=false;
-     grub = {
-       enable = true;
-       device = "nodev";
-       efiSupport = true;
-       efiInstallAsRemovable = true;
-     };
-  };
    
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1;
