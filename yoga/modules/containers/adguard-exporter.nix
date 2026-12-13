@@ -1,5 +1,7 @@
 { config, ... }:
 {
+  networking.firewall.interfaces.br-ext.allowedTCPPorts = [ 3003 ];
+
   virtualisation.arion.projects.homelab.settings = {
     services = {
       adguard-exporter = {
