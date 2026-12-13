@@ -1,8 +1,7 @@
-{ pkgs, lib, config, homelabDomain, ... }:
+{ config, ... }:
 {
   virtualisation.arion.projects.homelab.settings = {
     services = {
-
       adguard-exporter = {
         service = {
           image = "ebrianne/adguard-exporter@sha256:03b2fda733121eb7de3310362bc1b5bc0a7b2d93aca6946a6b5c31e97f4cd85b"; # was ebrianne/adguard-exporter:latest
@@ -23,4 +22,4 @@
       };
     };
   };
-} 
+}
