@@ -24,6 +24,7 @@
       ./modules/system/users.nix
       ./modules/system/shell.nix
       ./modules/system/packages.nix
+      ./modules/system/nix.nix
     ];
 
    
@@ -65,15 +66,6 @@
 
   virtualisation.arion = {
     backend = "docker";
-  };
-
-  nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];  
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
   };
 
   # Enable the OpenSSH daemon.
