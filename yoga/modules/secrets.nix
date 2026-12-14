@@ -17,6 +17,7 @@
       homepage_env = { };
       adguard_exporter_env = { };
       traefik_users = { }; # htpasswd line(s) for the traefik dashboard
+      proxmox_env = { owner = "reletz"; };
     };
   };
 }

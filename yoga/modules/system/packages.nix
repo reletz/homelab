@@ -21,5 +21,6 @@
     vim
     wget
     opentofu
+    sops
   ];
 }
